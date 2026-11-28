@@ -1,0 +1,2 @@
+# AdMob → Apps → "app-ads.txt" bölməsindən öz sətrini köçür və aşağıdakını əvəz et:
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
