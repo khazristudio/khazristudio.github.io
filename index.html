@@ -11,19 +11,39 @@ header{display:flex;align-items:center;gap:16px}header img{width:72px;height:72p
 h1{font-family:'Archivo Black',sans-serif;font-size:clamp(30px,6vw,46px);letter-spacing:.04em;margin:0;line-height:1}
 .tag{color:var(--mut);margin:6px 0 0}
 h2{font-size:14px;letter-spacing:.3em;color:var(--gold);margin:56px 0 16px}
+.list{display:grid;gap:16px}
 .game{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid #1f3b4f;border-radius:16px;padding:16px}
 .game img{width:84px;height:84px;border-radius:20px;flex:none}
 .game b{font-size:19px}.game p{margin:4px 0 10px;color:var(--mut);font-size:14px}
-a{color:var(--gold)}.links a{margin-right:16px;font-size:14px}
-.game+.game{margin-top:16px}.soon{color:var(--mut);font-size:14px}
+a{color:var(--gold)}.links a,.links span{margin-right:16px;font-size:14px}.links span{color:var(--mut)}
 footer{margin-top:64px;color:var(--mut);font-size:13px}
 </style></head><body><main>
 <header><img src="mark.svg" alt=""><div><h1>KHAZRI STUDIO</h1><p class="tag">Mobile games and apps made in Baku, Azerbaijan.</p></div></header>
-<h2>OUR GAMES</h2>
-<div class="game"><img src="petrolord/icon.png" alt="Petrolord"><div><b>Petrolord: Energy Tycoon</b><p>Build oil wells, mines and plants, export worldwide and become the Petrolord.</p>
-<div class="links"><a href="https://play.google.com/store/apps/details?id=com.petrolord.game">Google Play</a><a href="petrolord/privacy.html">Privacy Policy</a></div></div></div>
-<h2>OUR APPS</h2>
-<div class="game"><img src="novbem/icon.png" alt="Növbəm"><div><b>Növbəm: Shift &amp; Salary</b><p>Shift calendar and salary calculator: night hours, vacation and sick pay, taxes.</p>
-<div class="links"><span class="soon">Google Play: coming soon</span> &nbsp; <a href="novbem/">Privacy Policy</a></div></div></div>
+<div id="apps"></div>
 <footer>© 2026 Khazri Studio · <a href="mailto:khazristudio@gmail.com">khazristudio@gmail.com</a></footer>
-</main></body></html>
+</main>
+<script>
+// Kartlar apps.json faylından oxunur. Yeni proqram üçün yalnız apps.json-a bir blok əlavə edin.
+var GROUPS=[["game","OUR GAMES"],["app","OUR APPS"]];
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+fetch('apps.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(apps){
+  var root=document.getElementById('apps');
+  GROUPS.forEach(function(g){
+    var list=apps.filter(function(a){return (a.type||'app')===g[0]});
+    if(!list.length)return;
+    root.appendChild(el('h2',null,g[1]));
+    var box=root.appendChild(el('div','list'));
+    list.forEach(function(a){
+      var card=box.appendChild(el('div','game'));
+      var img=card.appendChild(el('img'));img.src=a.folder+'/icon.png';img.alt=a.name;
+      var d=card.appendChild(el('div'));
+      d.appendChild(el('b',null,a.name));d.appendChild(el('p',null,a.about));
+      var l=d.appendChild(el('div','links'));
+      if(a.play){var p=l.appendChild(el('a',null,'Google Play'));p.href=a.play}
+      else l.appendChild(el('span',null,'Google Play: coming soon'));
+      var pr=l.appendChild(el('a',null,'Privacy Policy'));pr.href=a.folder+'/privacy.html';
+    });
+  });
+});
+</script>
+</body></html>

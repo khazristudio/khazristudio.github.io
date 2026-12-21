@@ -1,0 +1,16 @@
+[
+  {
+    "type": "game",
+    "folder": "petrolord",
+    "name": "Petrolord: Energy Tycoon",
+    "about": "Build oil wells, mines and plants, export worldwide and become the Petrolord.",
+    "play": "https://play.google.com/store/apps/details?id=com.petrolord.game"
+  },
+  {
+    "type": "app",
+    "folder": "novbem",
+    "name": "Növbəm: Shift & Salary",
+    "about": "Shift calendar and salary calculator: night hours, vacation and sick pay, taxes.",
+    "play": ""
+  }
+]
